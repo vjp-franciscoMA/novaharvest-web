@@ -12,7 +12,18 @@ public class SurplusModel : PageModel
     private const int LowStockKg = 50;
 
     // Creo el único objeto donde guardo los datos del excedente.
-    public Surplus Surplus { get; } = new Surplus();
+    public Surplus Surplus { get; } = new () 
+    {
+        // Introduzco los datos iniciales del excedente.
+        Product = "Cereza Picota",
+        Producer = "Huerta Los Castaños",
+        Village = "Cabezuela del Valle",
+        HarvestDate = DateTime.Today.AddDays(-2),
+        AvailableKg = 343,
+        ReservedKg = 120,
+        PricePerKg = 3.20m,
+        Note = "<b>Recoger antes de las 14:00</b>"
+    };
 
     // Guardo los resultados que después utilizo para mostrar la información en la página.
     public int RemainingKg { get; private set; }
@@ -29,16 +40,6 @@ public class SurplusModel : PageModel
 
     public void OnGet()
     {
-        // Introduzco los datos iniciales del excedente.
-        Surplus.Product = "Cereza Picota";
-        Surplus.Producer = "Huerta Los Castaños";
-        Surplus.Village = "Cabezuela del Valle";
-        Surplus.HarvestDate = DateTime.Today.AddDays(-2);
-        Surplus.AvailableKg = 343;
-        Surplus.ReservedKg = 120;
-        Surplus.PricePerKg = 3.20m;
-        Surplus.Note = "<b>Recoger antes de las 14:00</b>";
-
         // Calculo los kilos que quedan después de restar los reservados.
         RemainingKg = Surplus.AvailableKg - Surplus.ReservedKg;
 
