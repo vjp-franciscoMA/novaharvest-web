@@ -98,4 +98,19 @@ public static class Catalog
     /// <param name="status">El estado que deben tener los excedentes.</param>
     /// <returns>El número de los excedentes que tengan ese estado.</returns>
     public static int CountByStatus(string status) => Surpluses.Count(s => s.Status == status);
+
+    /// <summary>Filtra los excedentes por producto, categoría, pueblo y disponibilidad.</summary>
+    /// <param name="text">El texto que debe contener el nombre del producto.</param>
+    /// <param name="category">La categoría del excedente.</param>
+    /// <param name="village">El pueblo del excedente.</param>
+    /// <param name="hideOutOfStock">Indica si se ocultan los excedentes agotados.</param>
+    /// <returns>La lista de excedentes que cumplen los filtros.</returns>
+    public static List<Surplus> Search(string? text, string? category, string? village, bool hideOutOfStock) =>
+        Surpluses
+            .Where(s => string.IsNullOrWhiteSpace(text)
+                        || s.Product.Contains(text, StringComparison.CurrentCultureIgnoreCase))
+            .Where(s => string.IsNullOrEmpty(category) || s.Category == category)
+            .Where(s => string.IsNullOrEmpty(village) || s.Village == village)
+            .Where(s => !hideOutOfStock || s.HasStock)
+            .ToList();
 }
