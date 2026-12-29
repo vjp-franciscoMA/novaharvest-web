@@ -27,7 +27,7 @@
 
 <p>Valor del excedente: @Model.Surplus.SurplusValue.ToString("C")</p>
 
-<p>Estado: @Model.Surplus.Status</p>
+<p>Estado: <partial name="_SurplusStatus" model="Model.Surplus.Status" /></p>
 
 @if (Model.Surplus.Note is not null)
 {
