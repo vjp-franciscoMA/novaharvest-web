@@ -1,34 +1,42 @@
-@page
+@page "{id:int}"
 @model SurplusModel
 
 @{
-    ViewData["Title"] = "Excedente destacado";
+    ViewData["Title"] = Model.Surplus.Product;
 }
 
-<h1>Excedente destacado</h1>
+<h1>@Model.Surplus.Product</h1>
 
-<h2>@Model.Surplus.Product</h2>
+<p>Categoría: @Model.Surplus.Category</p>
 
 <p>Productor: @Model.Surplus.Producer (@Model.Surplus.Village)</p>
 
 <p>Cosecha: @Model.Surplus.HarvestDate.ToString("dd/MM/yyyy")</p>
 
-<p>Consumir antes del: @Model.ConsumeBefore.ToString("dd/MM/yyyy")</p>
+<p>Consumir antes del: @Model.Surplus.ConsumeBefore.ToString("dd/MM/yyyy")</p>
 
-<p class="@(Model.Urgent ? "urgent" : null)">Días para consumirlo: @Model.DaysToConsume</p>
+<p class="@(Model.Surplus.Urgent ? "urgent" : null)">Días para consumirlo: @Model.Surplus.DaysToConsume</p>
 
 <p>Precio original: @Model.Surplus.PricePerKg.ToString("C") / kg</p>
 
-<p>Precio de excedente: @Model.SurplusPrice.ToString("C") / kg</p>
+<p>Precio de excedente: @Model.Surplus.SurplusPrice.ToString("C") / kg</p>
 
-<p>Kilos disponibles: @Model.RemainingKg</p>
+<p>Kilos disponibles: @Model.Surplus.RemainingKg</p>
 
-<p>@Model.FullBoxes cajas de 5 kg y @Model.LooseKg kg sueltos</p>
+<p>@Model.Surplus.FullBoxes cajas de 5 kg y @Model.Surplus.LooseKg kg sueltos</p>
 
-<p>Valor del excedente: @Model.SurplusValue.ToString("C")</p>
+<p>Valor del excedente: @Model.Surplus.SurplusValue.ToString("C")</p>
 
-<p>Estado: @Model.Status</p>
+<p>Estado: @Model.Surplus.Status</p>
 
-<p>Nota del productor: @Model.ProducerNote</p>
+@if (Model.Surplus.Note is not null)
+{
+    <p>Nota del productor: @Model.Surplus.Note</p>
+}
 
-<button disabled="@(!Model.HasStock)">Reservar</button>
+@if (Model.Surplus.HasStock)
+{
+    <button>Reservar</button>
+}
+
+<p><a asp-page="/Catalog">Volver al catálogo</a></p>
