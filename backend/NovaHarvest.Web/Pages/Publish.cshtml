@@ -1,0 +1,40 @@
+@page
+@model PublishModel
+
+@{
+    ViewData["Title"] = "Publicar excedente";
+}
+
+<h1>Publicar excedente</h1>
+
+<form method="post">
+    <p><label asp-for="Product"></label> <input asp-for="Product"></p>
+
+    <p><label asp-for="Category"></label>
+        <select asp-for="Category">
+            @foreach (var category in Catalog.Categories)
+            {
+                <option>@category</option>
+            }
+        </select></p>
+
+    <p><label asp-for="Producer"></label> <input asp-for="Producer"></p>
+
+    <p><label asp-for="Village"></label>
+        <select asp-for="Village">
+            @foreach (var village in Catalog.Villages)
+            {
+                <option>@village</option>
+            }
+        </select></p>
+
+    <p><label asp-for="HarvestDate"></label> <input asp-for="HarvestDate" type="date"></p>
+
+    <p><label asp-for="AvailableKg"></label> <input asp-for="AvailableKg"></p>
+
+    <p><label asp-for="PricePerKg"></label> <input asp-for="PricePerKg"></p>
+
+    <p><label asp-for="Note"></label> <input asp-for="Note"></p>
+
+    <button>Guardar</button>
+</form>
