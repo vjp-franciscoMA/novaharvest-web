@@ -14,11 +14,16 @@ h1 {
 }
 
 .low-stock {
-    color: green;
+    color: orange;
     font-weight: bold;
 }
 
 .out-of-stock {
     color: red;
+    font-weight: bold;
+}
+
+.available {
+    color: green;
     font-weight: bold;
 }
